@@ -1,0 +1,16 @@
+---
+- name: Deploy di una nuova VM su vCenter
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Clona la macchina dal template
+      community.vmware.vmware_guest:
+        validate_certs: False
+        name: Server-Nuovo-01
+        template: "Template_di_prova"
+        datacenter: "Datacenter"
+        folder: "/Datacenter/vm/"
+        cluster: "Esxi-labo"
+        state: poweredon
+      delegate_to: localhost
